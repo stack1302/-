@@ -139,6 +139,31 @@ def law_page(doc, records, failed, history, monday):
     put(p, 38, 787, "본문은 원판입니다. 적용일과 조문별 예외는 국가법령정보센터의 원문과 부칙을 대조하세요.", 10)
 
 
+def reading_plan(groups, n):
+    """Return five assignments using packet page numbers, not master page numbers."""
+    start = 3
+    spans = {}
+    for title, group in groups:
+        spans[title] = (start, start+len(group)-1)
+        start += len(group)
+    first, last = spans["기본 개념"]
+    q, end = spans["문제 풀이"]
+    answer = spans["해설과 채점"]
+    if n == 16:
+        # 100 recall items, 36 applied items, then the practical selection.
+        return [(first, q+6, "개념 식별 1~56번을 풀고 헷갈린 용어 표시"),
+                (q+7, q+12, "개념 식별 57~100번을 풀고 소요 시간 기록"),
+                (q+13, q+18, "응용 36문항에서 정답을 고른 근거 작성"),
+                (q+19, end, "실기 집중 항목을 해설 없이 서술"),
+                (*answer, "세 유형을 채점하고 틀린 문제의 근거 확인")]
+    mid = (first+last)//2
+    return [(first, mid, "이번 주 목표를 읽고 핵심 개념 세 가지 정리"),
+            (mid+1, last, "비슷한 개념 두 가지의 차이를 한 문장으로 설명"),
+            (*spans["보강 단원"], "심화 단원에서 배운 내용을 사례에 적용"),
+            (q, end, "180분 동안 실기 모의고사 풀기" if n >= 17 else "실기 집중 항목을 해설 없이 서술"),
+            (*answer, "해설과 대조한 뒤 빠뜨린 조건을 보완하고 다시 풀기")]
+
+
 def build(monday, n, records, failed, history, dest=WEEK):
     topic, focus, groups = sections(n)
     if sha256(MASTER.read_bytes()).hexdigest() != MASTER_SHA:
@@ -167,6 +192,13 @@ def build(monday, n, records, failed, history, dest=WEEK):
             "| 내용 | 주간 교재 시작 쪽 | 통합판 쪽 |", "|---|---|---|"]
     for (_, title, pos), (_, group) in zip(toc[2:], groups):
         info.append(f"| {title} | {pos} | {', '.join(map(str, group))} |")
+    info.extend(["", "## 월요일부터 금요일까지", "",
+                 "아래 쪽수는 주간 PDF 기준입니다. 시작 전에 2쪽의 법령 확인표를 살펴보세요.", "",
+                 "| 날짜 | 읽을 쪽 | 할 일 |", "|---|---|---|"])
+    for i, (a, b, goal) in enumerate(reading_plan(groups, n)):
+        day = monday + timedelta(days=i)
+        span = f"{a}~{b}" if b != a else str(a)
+        info.append(f"| {day:%m.%d} ({'월화수목금'[i]}) | {span}쪽 | {goal} |")
     info.extend(["", f"실기 집중 항목 · {focus}", "", "[18주 전체 학습표](README.md)"])
     (dest / "latest.md").write_text("\n".join(info) + "\n", encoding="utf-8")
     return len(pages)+2

@@ -78,6 +78,15 @@ class BookTest(unittest.TestCase):
                 self.assertEqual(len(groups[-2][1]), 5)
                 self.assertEqual(len(groups[-1][1]), 4)
 
+    def test_five_day_coverage(self):
+        for n in range(1, 19):
+            _, _, groups = weekly.sections(n)
+            plan = weekly.reading_plan(groups, n)
+            self.assertEqual(len(plan), 5)
+            self.assertTrue(all(a <= b for a, b, _ in plan))
+            self.assertEqual([i for a, b, _ in plan for i in range(a, b+1)],
+                             list(range(3, 3+sum(len(g) for _, g in groups))))
+
     def test_real_pdf(self):
         records = json.loads((laws.LAW / "current.json").read_text(encoding="utf-8"))
         with TemporaryDirectory() as folder:
