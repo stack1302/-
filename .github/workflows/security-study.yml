@@ -1,0 +1,74 @@
+name: Security study - daily laws and weekly PDF
+
+on:
+  schedule:
+    - cron: '17 21 * * *'  # 06:17 Asia/Seoul the next day
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/security-study.yml'
+      - 'security-master-2027-2029/automation/**'
+      - 'security-master-2027-2029/01-Textbook/master-2027-2029.pdf'
+      - 'security-master-2027-2029/05-Questions/index.csv'
+      - 'security-master-2027-2029/07-Weekly/progress.csv'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: security-study-main
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: security-master-2027-2029
+    env:
+      TZ: Asia/Seoul
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Install the PDF engine and official-page browser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/study"
+          "$RUNNER_TEMP/study/bin/python" -m pip install --only-binary=:all: -r automation/requirements.txt
+          echo "$RUNNER_TEMP/study/bin" >> "$GITHUB_PATH"
+      - name: Verify the 18-week plan and edition change rules
+        run: python -m unittest discover -s automation -v
+      - name: Refresh official law editions and build the weekly packet
+        run: |
+          args=()
+          if [[ "$GITHUB_EVENT_NAME" != schedule || "$(date +%u)" == 1 ]]; then
+            args+=(--force)
+          fi
+          python automation/weekly.py "${args[@]}"
+          head -n 5 04-Laws/latest.md >> "$GITHUB_STEP_SUMMARY"
+          echo >> "$GITHUB_STEP_SUMMARY"
+          head -n 3 07-Weekly/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish only the generated study files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- 04-Laws/{current.json,changes.json,latest.md} 07-Weekly/{edition.json,latest.md,weekly.pdf}
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "정보보안기사 법령 확인표와 주간 교재 갱신 $(date +%F)"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+      - name: Report missing editions after preserving the previous data
+        if: hashFiles('security-master-2027-2029/law-incomplete.flag') != ''
+        run: |
+          echo "::error::법령 확인이 일부 누락되었습니다. 마지막 확인값을 유지했습니다."
+          exit 1

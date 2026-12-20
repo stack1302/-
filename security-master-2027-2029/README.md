@@ -1,5 +1,7 @@
 # 정보보안기사 필기·실기 통합 개념서
 
+[이번 주 PDF](07-Weekly/weekly.pdf) · [법령 변경 확인](04-Laws/latest.md) · [자동 실행 및 검증 방법](automation/README.md)
+
 **2027–2029 출제기준 대비** · 433쪽 · 18주 학습 · 2026년 12월 14일 편집본
 
 [통합 교재 PDF 열기](01-Textbook/master-2027-2029.pdf) · [18주 학습표](07-Weekly/README.md) · [실기 75문항 색인](03-Practical/README.md)
