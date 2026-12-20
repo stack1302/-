@@ -1,4 +1,4 @@
-name: "Java BankCalc — Echo Gen + Quality + Security + Build + Test + Run + Artifacts + Docker"
+name: "mass-dir-create — Java BankCalc — Echo Gen + Quality + Security + Build + Test + Run + Artifacts + Docker"
 
 on:
   push:
@@ -10,7 +10,7 @@ permissions:
   packages: write
 
 concurrency:
-  group: bankcalc-${{ github.ref }}
+  group: mass-dir-create-${{ github.ref }}
   cancel-in-progress: true
 
 env:
@@ -28,7 +28,9 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       # ✅ setup-java와 maven-wrapper 플러그인이 pom.xml을 찾도록 최소 POM을 안전하게 생성(printf 사용)
       - name: Ensure minimal pom.xml exists (for Maven cache)
@@ -54,7 +56,6 @@ jobs:
 
       - name: Prepare Echo helpers (no eval)
         shell: bash
-        continue-on-error: true
         run: |
           set -Eeuo pipefail
           mkdir -p "$LOG_DIR"
@@ -83,10 +84,11 @@ jobs:
         run: |
           set -Eeuo pipefail
           MW_VER=3.3.2
-          MAVEN_DIST_VER=3.9.11
+          MAVEN_DIST_VER=3.9.16
           mvn -N -q -e org.apache.maven.plugins:maven-wrapper-plugin:${MW_VER}:wrapper \
             -DwrapperVersion=${MW_VER} -Dmaven=${MAVEN_DIST_VER}
-          chmod +x mvnw || true
+          chmod +x mvnw
+          echo 'distributionSha256Sum=5af3b743dd8b876b5c45da33b676251e5f1687712644abb4ee519ca56e1d89ce' >> .mvn/wrapper/maven-wrapper.properties
           DIST_URL="https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_DIST_VER}/apache-maven-${MAVEN_DIST_VER}-bin.zip"
           echo "Verifying Maven distribution URL (HEAD): ${DIST_URL}"
           curl -IfsSL "${DIST_URL}" || echo "⚠️ HEAD verify failed (wrapper will try at runtime)"
@@ -114,7 +116,6 @@ jobs:
 
       - name: Generate project files (sources, tests, scripts, Dockerfile, README, .gitignore, pom.xml)
         shell: bash
-        continue-on-error: true
         run: |
           set -Eeuo pipefail
           source /tmp/echo_helpers.sh
@@ -131,12 +132,12 @@ jobs:
             <properties>
               <maven.compiler.release>21</maven.compiler.release>
               <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-              <junit.version>5.10.2</junit.version>
+              <junit.version>5.14.5</junit.version>
               <spotbugs.version>4.8.6.5</spotbugs.version>
               <checkstyle.version>10.18.2</checkstyle.version>
               <spotless.version>2.43.0</spotless.version>
               <enforcer.version>3.5.0</enforcer.version>
-              <cyclonedx.version>2.9.0</cyclonedx.version>
+              <cyclonedx.version>2.9.3</cyclonedx.version>
               <jacoco.version>0.8.12</jacoco.version>
             </properties>
             <dependencies>
@@ -238,6 +239,10 @@ jobs:
                   <groupId>org.cyclonedx</groupId>
                   <artifactId>cyclonedx-maven-plugin</artifactId>
                   <version>${cyclonedx.version}</version>
+                  <configuration>
+                    <outputFormat>all</outputFormat>
+                    <includeTestScope>true</includeTestScope>
+                  </configuration>
                   <executions>
                     <execution>
                       <phase>package</phase>
@@ -466,7 +471,7 @@ jobs:
           run_cmd find . -maxdepth 3 -type f | sort
 
       - name: Set up JDK 21 (Temurin) + cache
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "21"
@@ -481,13 +486,6 @@ jobs:
           echo "✅ JAVA_HOME=${JAVA_HOME}"
           run_cmd java -version || true
           run_cmd ./mvnw -v || true
-          SETTINGS="$HOME/.m2/settings.xml"
-          if [ -f "$SETTINGS" ]; then
-            echo "✅ settings.xml present at $SETTINGS"
-            head -n 20 "$SETTINGS" | sed 's/^/settings> /' || true
-          else
-            echo "⚠️ settings.xml not found (setup-java may create one only when needed)"
-          fi
 
       - name: Warm up Maven cache (go-offline)
         shell: bash
@@ -507,7 +505,6 @@ jobs:
 
       - name: Maven Test
         shell: bash
-        continue-on-error: true
         run: |
           set -Eeuo pipefail
           source /tmp/echo_helpers.sh
@@ -521,17 +518,16 @@ jobs:
           source /tmp/echo_helpers.sh
           run_cmd ./mvnw -q -e spotless:check checkstyle:check spotbugs:spotbugs
 
-      - name: Generate SBOM (CycloneDX)
-        shell: bash
-        continue-on-error: true
+      - name: Package tested JAR and generate CycloneDX inventory
         run: |
-          set -Eeuo pipefail
-          source /tmp/echo_helpers.sh
-          run_cmd ./mvnw -q -e cyclonedx:makeAggregateBom
+          ./mvnw -B -DskipTests package
+          test -s target/bankcalc.jar
+          test -s target/bom.json
+          test -s target/bom.xml
 
       - name: Upload Surefire reports (always)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: surefire-reports
           path: target/surefire-reports/**
@@ -540,7 +536,7 @@ jobs:
 
       - name: Upload JaCoCo report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: jacoco-report
           path: target/site/jacoco/**
@@ -549,47 +545,18 @@ jobs:
 
       - name: Upload SBOM
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sbom
           path: |
             target/bom.json
             target/bom.xml
-          if-no-files-found: warn
+          if-no-files-found: error
           retention-days: 14
-
-      - name: Trivy scan (JAR directory)
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        continue-on-error: true
-        with:
-          scan-type: fs
-          scan-ref: target
-          severity: CRITICAL,HIGH
-          ignore-unfixed: true
-          format: table
-          output: trivy-javabuild.txt
-
-      - name: Upload Trivy result
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: trivy-java
-          path: trivy-javabuild.txt
-          if-no-files-found: warn
-          retention-days: 14
-
-      - name: Maven Package
-        shell: bash
-        continue-on-error: true
-        run: |
-          set -Eeuo pipefail
-          source /tmp/echo_helpers.sh
-          run_cmd ./mvnw -q -e -DskipTests package
-          run_cmd ls -al target || true
 
       - name: Upload JAR Artifact (always)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bankcalc-jar
           path: target/bankcalc.jar
@@ -614,7 +581,7 @@ jobs:
 
       - name: Upload outputs (always)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: bankcalc-outputs
           path: outputs/**
@@ -622,38 +589,66 @@ jobs:
           retention-days: 14
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - name: Build Docker image (load local linux/amd64)
+      - name: Install Trivy
+        uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567 # v0.3.1
+        with:
+          version: v0.77.0
+
+      - name: Scan dependencies, packaged JAR and both runtime images
+        id: scan
         shell: bash
-        continue-on-error: true
         run: |
-          set -Eeuo pipefail
-          source /tmp/echo_helpers.sh
-          run_cmd docker buildx build \
-            --platform linux/amd64 \
-            --cache-from type=gha --cache-to type=gha,mode=max \
-            -t bankcalc:local --load .
+          set -euo pipefail
+          mkdir reports
+          trivy version
+          opts=(--format json --list-all-pkgs --exit-code 0)
+          trivy sbom "${opts[@]}" --output reports/dependencies.json target/bom.json
+          mkdir jar-scan
+          cp target/bankcalc.jar jar-scan/
+          trivy fs --scanners vuln "${opts[@]}" --output reports/jar.json jar-scan
+          for arch in amd64 arm64; do
+            docker buildx build --platform "linux/$arch" --load -t "bankcalc:$arch" .
+            trivy image --image-src docker --platform "linux/$arch" --scanners vuln \
+              "${opts[@]}" --output "reports/image-$arch.json" "bankcalc:$arch"
+          done
+
+      - name: Block incomplete scans and all reported vulnerabilities
+        if: always() && steps.scan.outcome != 'skipped'
+        run: python3 .github/scripts/security-report.py
+
+      - name: Upload Trivy reports
+        if: always() && steps.scan.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trivy-java
+          path: reports/*.json
+          if-no-files-found: error
+          retention-days: 14
 
       - name: GHCR Login & Multi-arch Push (best-effort)
+        env:
+          GHCR_TOKEN: ${{ github.token }}
         shell: bash
         continue-on-error: true
         run: |
           set -Eeuo pipefail
           source /tmp/echo_helpers.sh
-          IMAGE="ghcr.io/${{ github.repository_owner }}/bankcalc:$(date +%Y%m%d)-${{ github.run_number }}"
-          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          run_cmd docker buildx build \
-            --platform linux/amd64,linux/arm64 \
-            --cache-from type=gha --cache-to type=gha,mode=max \
-            -t "$IMAGE" --push .
+          IMAGE="ghcr.io/${{ github.repository_owner }}/bankcalc:$(date +%Y%m%d)-${{ github.run_number }}-mass-dir-create"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for arch in amd64 arm64; do
+            docker tag "bankcalc:$arch" "$IMAGE-$arch"
+            docker push "$IMAGE-$arch"
+          done
+          docker buildx imagetools create -t "$IMAGE" "$IMAGE-amd64" "$IMAGE-arm64"
 
       - name: Upload Echo logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: echo-logs
           path: .github/echo_logs/**
