@@ -3,12 +3,33 @@ import html
 import json
 import os
 import sys
+import zipfile
 from pathlib import Path
+
+
+def verify_standalone_jar(path):
+    """Trivy omits application-only archives. Check their exact contents independently."""
+    classes = {f"com/example/bank/{name}.class" for name in
+               ("Main", "Account", "Transaction", "TransactionType", "CsvIo")}
+    metadata = {"META-INF/MANIFEST.MF", "META-INF/maven/com.example/bankcalc/pom.xml",
+                "META-INF/maven/com.example/bankcalc/pom.properties"}
+    with zipfile.ZipFile(path) as archive:
+        files = [item.filename for item in archive.infolist() if not item.is_dir()]
+        if len(files) != len(set(files)) or set(files) != classes | metadata or archive.testzip():
+            raise ValueError("unexpected JAR contents or damaged archive")
+        for name in classes:
+            if archive.read(name) != (Path("target/classes") / name).read_bytes():
+                raise ValueError("packaged bytecode differs from build output")
 
 
 def check(path, summary):
     data = json.loads(path.read_text())
     results = data.get("Results")
+    if path.stem == "jar" and data.get("ArtifactName") == "jar-scan" and data.get("ArtifactType") == "filesystem" and data.get("SchemaVersion") == 2 and results in (None, []):
+        verify_standalone_jar(Path("target/bankcalc.jar"))
+        print("### JAR — verified application classes only, no bundled dependencies", file=summary)
+        print("::notice::JAR verified against compiled classes, no bundled dependencies")
+        return True
     if not data.get("ArtifactName") or not isinstance(results, list) or not results:
         raise ValueError("no scan targets")
     inventory = [pkg for result in results for pkg in result.get("Packages", [])]
@@ -40,7 +61,7 @@ if __name__ == "__main__":
         for name in ("dependencies", "jar", "image-amd64", "image-arm64"):
             try:
                 passed &= check(Path(f"reports/{name}.json"), summary)
-            except (OSError, ValueError, KeyError, TypeError) as error:
+            except (zipfile.BadZipFile, OSError, ValueError, KeyError, TypeError) as error:
                 print(f"::error::{name} scan incomplete - {error}")
                 print(f"### {name} scan incomplete", file=summary)
                 passed = False

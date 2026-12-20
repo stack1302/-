@@ -286,7 +286,8 @@ jobs:
           CSV
 
           cat <<'DOCKER' > Dockerfile
-          FROM gcr.io/distroless/java21-debian12
+          FROM alpine:3.23
+          RUN apk upgrade --no-cache && apk add --no-cache openjdk21-jre-headless
           WORKDIR /app
           COPY target/bankcalc.jar /app/app.jar
           USER 65532:65532
@@ -586,6 +587,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          python3 -B -m unittest discover -s .github/scripts
           mkdir reports
           trivy version
           opts=(--format json --list-all-pkgs --exit-code 0)
@@ -595,6 +597,7 @@ jobs:
           trivy fs --scanners vuln "${opts[@]}" --output reports/jar.json jar-scan
           for arch in amd64 arm64; do
             docker buildx build --platform "linux/$arch" --load -t "bankcalc:$arch" .
+            docker run --rm --platform "linux/$arch" "bankcalc:$arch" --start 100 --deposit 50 | grep -F '최종 잔액(원): 150'
             trivy image --image-src docker --platform "linux/$arch" --scanners vuln \
               "${opts[@]}" --output "reports/image-$arch.json" "bankcalc:$arch"
           done
