@@ -9,9 +9,8 @@ on:
     paths:
       - '.github/workflows/security-study.yml'
       - 'security-master-2027-2029/automation/**'
-      - 'security-master-2027-2029/01-Textbook/master-2027-2029.pdf'
-      - 'security-master-2027-2029/05-Questions/index.csv'
-      - 'security-master-2027-2029/07-Weekly/progress.csv'
+      - 'security-master-2027-2029/0*/**'
+      - 'security-master-2027-2029/10-Archive/**'
 
 permissions:
   contents: write
@@ -43,7 +42,7 @@ jobs:
           "$RUNNER_TEMP/study/bin/python" -m pip install --only-binary=:all: -r automation/requirements.txt
           echo "$RUNNER_TEMP/study/bin" >> "$GITHUB_PATH"
       - name: Verify the 18-week plan and edition change rules
-        run: python -m unittest discover -s automation -v
+        run: python -m unittest discover -s automation -p test_study.py -v
       - name: Refresh official law editions and build the weekly packet
         run: |
           args=()
@@ -54,11 +53,17 @@ jobs:
           head -n 5 04-Laws/latest.md >> "$GITHUB_STEP_SUMMARY"
           echo >> "$GITHUB_STEP_SUMMARY"
           head -n 3 07-Weekly/latest.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Build collection and test the HTTP server
+        run: |
+          python automation/collection.py build
+          python -m unittest discover -s automation -p test_collection.py -v
+          head -n 7 11-Collection/README.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish only the generated study files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -- 04-Laws/{current.json,changes.json,latest.md} 07-Weekly/{edition.json,latest.md,weekly.pdf}
+          git add -f -- 11-Collection/{README.md,catalog.json,materials.zip}
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
@@ -67,6 +72,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "정보보안기사 법령 확인표와 주간 교재 갱신 $(date +%F)"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
+      - name: Download the published ZIP and JSON and compare bytes
+        run: python automation/check_download.py "$(git rev-parse HEAD)"
       - name: Report missing editions after preserving the previous data
         if: hashFiles('security-master-2027-2029/law-incomplete.flag') != ''
         run: |

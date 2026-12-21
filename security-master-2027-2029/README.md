@@ -1,5 +1,7 @@
 # 정보보안기사 필기·실기 통합 개념서
 
+[교재 자료실](11-Collection/README.md) · [전체 자료 ZIP 다운로드](https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip)
+
 [이번 주 PDF](07-Weekly/weekly.pdf) · [법령 변경 확인](04-Laws/latest.md) · [자동 실행 및 검증 방법](automation/README.md)
 
 **2027–2029 출제기준 대비** · 433쪽 · 18주 학습 · 2026년 12월 14일 편집본
