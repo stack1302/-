@@ -2,26 +2,12 @@
   "schema": 1,
   "week_of": "2026-12-21",
   "week": 1,
-  "law_check": "2026-12-21 기준 · 0건 확인 · 미확인 13건",
-  "law_unconfirmed": [
-    "개인정보 보호법",
-    "개인정보 보호법 시행령",
-    "개인정보의 안전성 확보조치 기준",
-    "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
-    "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령",
-    "정보통신기반 보호법",
-    "정보통신기반 보호법 시행령",
-    "정보보호산업의 진흥에 관한 법률",
-    "정보보호산업의 진흥에 관한 법률 시행령",
-    "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률",
-    "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 시행령",
-    "전자서명법",
-    "전자서명법 시행령"
-  ],
+  "law_check": "2026-12-21 기준 · 13건 확인 · 미확인 0건",
+  "law_unconfirmed": [],
   "package": {
     "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip",
-    "bytes": 3064409,
-    "sha256": "be8f12d923fd30ccfe051398d772056e60f51d5323f1e296e2aaaea05aa9459f"
+    "bytes": 3064357,
+    "sha256": "089933df55f5315429e3152cd8bf31962a3f87c835a7ea67a0fb719aec4bd580"
   },
   "items": [
     {
@@ -38,8 +24,8 @@
       "title": "이번 주 교재",
       "path": "07-Weekly/weekly.pdf",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/weekly.pdf",
-      "bytes": 583282,
-      "sha256": "8b782d22ee9878f06c486f57c37933ab82b24ac1e2f708aec826632e3b4c28c0",
+      "bytes": 583150,
+      "sha256": "75f6d0fb8a2213dbb1924e76ef7112612f6e3bc93fac5186e6e4fd0e1e7e4cac",
       "pages": 20
     },
     {
@@ -55,8 +41,8 @@
       "title": "법령 시행본 확인표",
       "path": "04-Laws/latest.md",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/latest.md",
-      "bytes": 4825,
-      "sha256": "277a935fad593e27d4250534684626028b9b0303c853b8afb79dd8babc397e8c"
+      "bytes": 4604,
+      "sha256": "727e631a2d2c9b7f93bfc389f5935577c0b6ad9e190d4f433dc0c0cb5601e8da"
     },
     {
       "id": "questions",
