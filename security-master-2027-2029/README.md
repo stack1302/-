@@ -2,6 +2,8 @@
 
 [교재 자료실](11-Collection/README.md) · [전체 자료 ZIP 다운로드](https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip)
 
+[Windows 설치 안내](windows/README.md) · [검색 서버 설치 ZIP](11-Collection/windows-server.zip) · [Windows 검증 기록](https://github.com/stack1302/-/actions/workflows/study-windows.yml)
+
 [이번 주 PDF](07-Weekly/weekly.pdf) · [법령 변경 확인](04-Laws/latest.md) · [자동 실행 및 검증 방법](automation/README.md)
 
 **2027–2029 출제기준 대비** · 433쪽 · 18주 학습 · 2026년 12월 14일 편집본

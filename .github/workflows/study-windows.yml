@@ -1,0 +1,31 @@
+name: Study server - Windows installation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/study-windows.yml'
+      - 'security-master-2027-2029/windows/**'
+      - 'security-master-2027-2029/11-Collection/windows-server.zip'
+      - 'security-master-2027-2029/automation/collection.py'
+      - 'security-master-2027-2029/01-Textbook/master-2027-2029.pdf'
+permissions:
+  contents: read
+jobs:
+  windows-install:
+    runs-on: windows-2022
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: security-master-2027-2029
+        shell: powershell
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the delivered archive and source
+        run: |
+          python --version
+          python windows/verify.py
+      - name: Install and start Windows server, query Linux and verify download
+        run: .\windows\test-install.ps1

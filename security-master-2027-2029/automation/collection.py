@@ -13,7 +13,8 @@ from urllib.parse import urlsplit, parse_qs
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / "11-Collection"
+INSTALL = Path(__file__).resolve().parent
+DEST = (INSTALL if (INSTALL / ".study-desk-v1").exists() else ROOT) / "11-Collection"
 RAW = "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/"
 FILES = {
     "master": ("01-Textbook/master-2027-2029.pdf", "필기·실기 통합 개념서"),
@@ -33,7 +34,7 @@ FILES = {
     "sources": ("09-Sources/README.md", "출제기준과 근거 자료"),
     "editions": ("10-Archive/CHANGELOG.md", "원판 변경 이력"),
 }
-TYPES = {".pdf": "application/pdf", ".csv": "text/csv; charset=utf-8",
+TYPES = {".html": "text/html; charset=utf-8", ".pdf": "application/pdf", ".csv": "text/csv; charset=utf-8",
          ".md": "text/plain; charset=utf-8", ".json": "application/json; charset=utf-8",
          ".zip": "application/zip"}
 
@@ -175,6 +176,14 @@ def make_server(port=0, dest=DEST):
     for k, (path, _) in FILES.items():
         assets["/files/" + k] = (data[k], k + Path(path).suffix)
 
+    index = []
+    if (INSTALL / ".study-desk-v1").is_file():
+        db = json.loads((INSTALL / "index.json").read_bytes())
+        check(db["master"] == digest(data["master"]), "Search index mismatch")
+        index = db["pages"]
+        assets["/"] = ((INSTALL / "reader.html").read_bytes(), "reader.html")
+        assets["/search"] = (b"[]", "search.json")
+
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
             super().setup()
@@ -196,6 +205,14 @@ def make_server(port=0, dest=DEST):
                 term = args["q"][0].strip().casefold()
                 body = encode([r for r in catalog["items"] if term in
                                (r["id"]+" "+r["title"]+" "+r["path"]).casefold()])
+            if request.path == "/search":
+                term = args.get("q", [""])[0].casefold().strip()[:80]
+                kind = args.get("kind", [""])[0]
+                rows = [row for row in index if (not kind or row["kind"] == kind)
+                        and all(word in (row["title"] + " " + row["text"]).casefold()
+                                for word in term.split())]
+                rows.sort(key=lambda row: term not in row["title"].casefold())
+                body = encode(rows)
             tag = '"' + digest(body) + '"'
             if self.headers.get("If-None-Match") == tag:
                 self.send_response(304)
