@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "week_of": "2026-12-21",
+  "week": 1,
+  "law_check": "2026-12-21 기준 · 13건 확인 · 미확인 0건",
+  "law_unconfirmed": [],
+  "package": {
+    "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip",
+    "bytes": 3064357,
+    "sha256": "089933df55f5315429e3152cd8bf31962a3f87c835a7ea67a0fb719aec4bd580"
+  },
+  "items": [
+    {
+      "id": "master",
+      "title": "필기·실기 통합 개념서",
+      "path": "01-Textbook/master-2027-2029.pdf",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/01-Textbook/master-2027-2029.pdf",
+      "bytes": 2912852,
+      "sha256": "5e72dc789fd8aac1d8fd06bbb7d4951ade2c88f8f631953162e64b9c4d87cd2b",
+      "pages": 433
+    },
+    {
+      "id": "weekly",
+      "title": "이번 주 교재",
+      "path": "07-Weekly/weekly.pdf",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/weekly.pdf",
+      "bytes": 583150,
+      "sha256": "75f6d0fb8a2213dbb1924e76ef7112612f6e3bc93fac5186e6e4fd0e1e7e4cac",
+      "pages": 20
+    },
+    {
+      "id": "plan",
+      "title": "요일별 학습 계획",
+      "path": "07-Weekly/latest.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/latest.md",
+      "bytes": 1259,
+      "sha256": "f0d820459fab642342f11489ad8485a1ffd2560e0798130cf42e5c4eb475040d"
+    },
+    {
+      "id": "laws",
+      "title": "법령 시행본 확인표",
+      "path": "04-Laws/latest.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/latest.md",
+      "bytes": 4604,
+      "sha256": "727e631a2d2c9b7f93bfc389f5935577c0b6ad9e190d4f433dc0c0cb5601e8da"
+    },
+    {
+      "id": "questions",
+      "title": "필기·실기 251문항 색인",
+      "path": "05-Questions/index.csv",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/05-Questions/index.csv",
+      "bytes": 9086,
+      "sha256": "c14dab788e5c9d6b160b16e5e421d2935ad352629a1f59b8fecee11c999be144"
+    },
+    {
+      "id": "theory",
+      "title": "필기 이론과 심화 단원",
+      "path": "02-Theory/README.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/02-Theory/README.md",
+      "bytes": 2324,
+      "sha256": "5a755484cf38720770b691894cfa3ac1c854bd1bcd86db929a582dc40943d9af"
+    },
+    {
+      "id": "practice",
+      "title": "실기 75문항 색인",
+      "path": "03-Practical/README.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/03-Practical/README.md",
+      "bytes": 3586,
+      "sha256": "c6aaae9a83650f03a27d607688b2a17cc05419ba3bfb78a210f6d5fe1de89bef"
+    },
+    {
+      "id": "mock",
+      "title": "실기 모의고사 안내",
+      "path": "06-Mock-Exam/README.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/06-Mock-Exam/README.md",
+      "bytes": 642,
+      "sha256": "f1c7d4401366e113d32c809380c7cc44a42eb6f0d75f2768d0e7f8d468d1897c"
+    },
+    {
+      "id": "review",
+      "title": "법령 검토 방법",
+      "path": "04-Laws/README.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/README.md",
+      "bytes": 1235,
+      "sha256": "c891c526816a89a8d895cdc9b1ed9eb72f90af9f36cc1ca73b4aed016836768f"
+    },
+    {
+      "id": "versions",
+      "title": "법령별 공포·시행 정보",
+      "path": "04-Laws/current.json",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/current.json",
+      "bytes": 3708,
+      "sha256": "427eca0fcb206292b1eacbbbf510c5db2360b5945f1d24e9a9b8232c5aaece66"
+    },
+    {
+      "id": "changes",
+      "title": "법령 변경 이력",
+      "path": "04-Laws/changes.json",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/changes.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "id": "schedule",
+      "title": "18주 학습표",
+      "path": "07-Weekly/README.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/README.md",
+      "bytes": 1731,
+      "sha256": "2298bb4d371efa1a5908ed85504b3f9feef5523f46b3a7b856872aceb2380b11"
+    },
+    {
+      "id": "progress",
+      "title": "주간 진도표 양식",
+      "path": "07-Weekly/progress.csv",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/progress.csv",
+      "bytes": 1185,
+      "sha256": "1081fc7e464cf071fa7c3d8fef6c7087f25551fd6f1b87d0a73a4dff3981e58a"
+    },
+    {
+      "id": "mistakes",
+      "title": "오답노트 양식",
+      "path": "08-Wrong-Answers/review.csv",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/08-Wrong-Answers/review.csv",
+      "bytes": 116,
+      "sha256": "a97f68adea7f747164ceb239f562b83ad29529e7fd5f722e3a444dbd4f5e4e11"
+    },
+    {
+      "id": "sources",
+      "title": "출제기준과 근거 자료",
+      "path": "09-Sources/README.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/09-Sources/README.md",
+      "bytes": 626,
+      "sha256": "491a0ef9b342b20410db6b6e5fb30168e9438ec835c04831c3cbdf90cec8f331"
+    },
+    {
+      "id": "editions",
+      "title": "원판 변경 이력",
+      "path": "10-Archive/CHANGELOG.md",
+      "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/10-Archive/CHANGELOG.md",
+      "bytes": 1280,
+      "sha256": "af10556765420163a420e3446a1c08fa8241f2682053d32207df262fa4fc3e39"
+    }
+  ]
+}
