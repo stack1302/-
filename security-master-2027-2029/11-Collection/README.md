@@ -4,16 +4,16 @@
 
 [전체 16개 자료 ZIP 다운로드](https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip) · [이번 주 PDF](../07-Weekly/weekly.pdf) · [요일별 계획](../07-Weekly/latest.md)
 
-법령 확인 결과  2026-12-22 기준 · 0건 확인 · 미확인 13건
+법령 확인 결과  2026-12-22 기준 · 13건 확인 · 미확인 0건
 
 아래 자료명을 누르면 GitHub에서 열립니다. ZIP에는 학습용 파일만 담았습니다.
 
 | 자료 | 형식 | 크기 |
 |---|---|---:|
 | [필기·실기 통합 개념서](../01-Textbook/master-2027-2029.pdf) | PDF | 2,912,852 B |
-| [이번 주 교재](../07-Weekly/weekly.pdf) | PDF | 583,282 B |
+| [이번 주 교재](../07-Weekly/weekly.pdf) | PDF | 583,147 B |
 | [요일별 학습 계획](../07-Weekly/latest.md) | MD | 1,259 B |
-| [법령 시행본 확인표](../04-Laws/latest.md) | MD | 4,825 B |
+| [법령 시행본 확인표](../04-Laws/latest.md) | MD | 4,604 B |
 | [필기·실기 251문항 색인](../05-Questions/index.csv) | CSV | 9,086 B |
 | [필기 이론과 심화 단원](../02-Theory/README.md) | MD | 2,324 B |
 | [실기 75문항 색인](../03-Practical/README.md) | MD | 3,586 B |
@@ -31,4 +31,4 @@
 
 ZIP SHA-256
 
-`9933c78def64825b8c1b773e61f098d28727834e22ec25a6f9c05b9a14ba7a9e`
+`f7cb586f86ceaba6a4067dac83bafb5a76a56b30a6302e48a5ed2dde2eff4ffc`

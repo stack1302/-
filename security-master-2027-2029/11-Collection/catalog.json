@@ -2,26 +2,12 @@
   "schema": 1,
   "week_of": "2026-12-21",
   "week": 1,
-  "law_check": "2026-12-22 기준 · 0건 확인 · 미확인 13건",
-  "law_unconfirmed": [
-    "개인정보 보호법",
-    "개인정보 보호법 시행령",
-    "개인정보의 안전성 확보조치 기준",
-    "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
-    "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령",
-    "정보통신기반 보호법",
-    "정보통신기반 보호법 시행령",
-    "정보보호산업의 진흥에 관한 법률",
-    "정보보호산업의 진흥에 관한 법률 시행령",
-    "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률",
-    "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 시행령",
-    "전자서명법",
-    "전자서명법 시행령"
-  ],
+  "law_check": "2026-12-22 기준 · 13건 확인 · 미확인 0건",
+  "law_unconfirmed": [],
   "package": {
     "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip",
-    "bytes": 3064408,
-    "sha256": "9933c78def64825b8c1b773e61f098d28727834e22ec25a6f9c05b9a14ba7a9e"
+    "bytes": 3064365,
+    "sha256": "f7cb586f86ceaba6a4067dac83bafb5a76a56b30a6302e48a5ed2dde2eff4ffc"
   },
   "items": [
     {
@@ -38,8 +24,8 @@
       "title": "이번 주 교재",
       "path": "07-Weekly/weekly.pdf",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/weekly.pdf",
-      "bytes": 583282,
-      "sha256": "8b782d22ee9878f06c486f57c37933ab82b24ac1e2f708aec826632e3b4c28c0",
+      "bytes": 583147,
+      "sha256": "4fe5105ad0368cd43ec55f86632075dbbca2953c1a1fcd7c05c85d6437c56f83",
       "pages": 20
     },
     {
@@ -55,8 +41,8 @@
       "title": "법령 시행본 확인표",
       "path": "04-Laws/latest.md",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/latest.md",
-      "bytes": 4825,
-      "sha256": "52586c5787bf5ffc50969900c20c041c77943db9036537a647973a020a2d0a5d"
+      "bytes": 4604,
+      "sha256": "5c22f879acecde65cc57bbbf44e2184af0fa6eeb0db9137ba7072420c1ab54a2"
     },
     {
       "id": "questions",
@@ -104,7 +90,7 @@
       "path": "04-Laws/current.json",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/current.json",
       "bytes": 3708,
-      "sha256": "427eca0fcb206292b1eacbbbf510c5db2360b5945f1d24e9a9b8232c5aaece66"
+      "sha256": "d316ce0dea7e4ef511c20b177f663aa5b279691c11e4820779ba4faabf7ed8f6"
     },
     {
       "id": "changes",
