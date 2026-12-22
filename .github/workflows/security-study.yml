@@ -31,7 +31,9 @@ jobs:
     env:
       TZ: Asia/Seoul
       PYTHONUTF8: '1'
-    steps:
+    outputs:
+      incomplete: ${{ steps.verify_laws.outputs.incomplete }}
+    steps: &study_steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
@@ -74,8 +76,28 @@ jobs:
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/main
       - name: Download the published ZIP and JSON and compare bytes
         run: python automation/check_download.py "$(git rev-parse HEAD)"
-      - name: Report missing editions after preserving the previous data
-        if: hashFiles('security-master-2027-2029/law-incomplete.flag') != ''
+      - name: Check for missing editions after preserving prior data
+        id: verify_laws
         run: |
-          echo "::error::법령 확인이 일부 누락되었습니다. 마지막 확인값을 유지했습니다."
-          exit 1
+          if [[ -f law-incomplete.flag ]]; then
+            echo 'incomplete=true' >> "$GITHUB_OUTPUT"
+            if [[ "${{ github.job }}" == 'retry' ]]; then
+              echo "::error::재조회 후에도 미확인 법령이 있습니다. 마지막 확인값을 유지했습니다."
+              exit 1
+            fi
+            echo "::warning::미확인 법령이 있어 새 실행 환경에서 한 번 더 조회합니다."
+          fi
+
+  retry:
+    needs: publish
+    if: needs.publish.outputs.incomplete == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+        working-directory: security-master-2027-2029
+    env:
+      TZ: Asia/Seoul
+      PYTHONUTF8: '1'
+    steps: *study_steps
