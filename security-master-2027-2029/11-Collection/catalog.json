@@ -2,12 +2,12 @@
   "schema": 1,
   "week_of": "2026-12-21",
   "week": 1,
-  "law_check": "2026-12-22 기준 · 13건 확인 · 미확인 0건",
+  "law_check": "2026-12-23 기준 · 13건 확인 · 미확인 0건",
   "law_unconfirmed": [],
   "package": {
     "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip",
     "bytes": 3064365,
-    "sha256": "f7cb586f86ceaba6a4067dac83bafb5a76a56b30a6302e48a5ed2dde2eff4ffc"
+    "sha256": "5f5d2df25879995f9f1ae143b9a4fcbf6aa6d5111d30ed864faae2545b87b2d0"
   },
   "items": [
     {
@@ -42,7 +42,7 @@
       "path": "04-Laws/latest.md",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/latest.md",
       "bytes": 4604,
-      "sha256": "5c22f879acecde65cc57bbbf44e2184af0fa6eeb0db9137ba7072420c1ab54a2"
+      "sha256": "1f8c655357f94208c9fed240700e5225acab785fe73ca9ed0b314bb1f91d83a5"
     },
     {
       "id": "questions",
@@ -90,7 +90,7 @@
       "path": "04-Laws/current.json",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/current.json",
       "bytes": 3708,
-      "sha256": "d316ce0dea7e4ef511c20b177f663aa5b279691c11e4820779ba4faabf7ed8f6"
+      "sha256": "117ce6a73a8d9565ab90a318a29658760b36813c806039d34af54a852e1b46a5"
     },
     {
       "id": "changes",

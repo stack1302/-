@@ -4,7 +4,7 @@
 
 [전체 16개 자료 ZIP 다운로드](https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip) · [이번 주 PDF](../07-Weekly/weekly.pdf) · [요일별 계획](../07-Weekly/latest.md)
 
-법령 확인 결과  2026-12-22 기준 · 13건 확인 · 미확인 0건
+법령 확인 결과  2026-12-23 기준 · 13건 확인 · 미확인 0건
 
 아래 자료명을 누르면 GitHub에서 열립니다. ZIP에는 학습용 파일만 담았습니다.
 
@@ -31,4 +31,4 @@
 
 ZIP SHA-256
 
-`f7cb586f86ceaba6a4067dac83bafb5a76a56b30a6302e48a5ed2dde2eff4ffc`
+`5f5d2df25879995f9f1ae143b9a4fcbf6aa6d5111d30ed864faae2545b87b2d0`
