@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "week_of": "2026-12-21",
-  "week": 1,
-  "law_check": "2026-12-27 기준 · 13건 확인 · 미확인 0건",
+  "week_of": "2026-12-28",
+  "week": 2,
+  "law_check": "2026-12-28 기준 · 13건 확인 · 미확인 0건",
   "law_unconfirmed": [],
   "package": {
     "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip",
-    "bytes": 3064365,
-    "sha256": "795023761e5918f9477cbcb97dafaeb551188b897aea8bc2fde0165d5f50ea3c"
+    "bytes": 3228137,
+    "sha256": "0f7a81fc10288571269fa5a5735351f91e293dc34b615ed00396f07c1b12cf18"
   },
   "items": [
     {
@@ -24,17 +24,17 @@
       "title": "이번 주 교재",
       "path": "07-Weekly/weekly.pdf",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/weekly.pdf",
-      "bytes": 583147,
-      "sha256": "4fe5105ad0368cd43ec55f86632075dbbca2953c1a1fcd7c05c85d6437c56f83",
-      "pages": 20
+      "bytes": 755641,
+      "sha256": "8d6efcd950a5b517008a6ae59237ae784588abecbc136b8fdd7e63ef7ff1a5bf",
+      "pages": 27
     },
     {
       "id": "plan",
       "title": "요일별 학습 계획",
       "path": "07-Weekly/latest.md",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/latest.md",
-      "bytes": 1259,
-      "sha256": "f0d820459fab642342f11489ad8485a1ffd2560e0798130cf42e5c4eb475040d"
+      "bytes": 1307,
+      "sha256": "6b0a90ce034b7b6febe007a15d7c95be79e0c9d8bc9aea93f23990a6a03d8b5d"
     },
     {
       "id": "laws",
@@ -42,7 +42,7 @@
       "path": "04-Laws/latest.md",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/latest.md",
       "bytes": 4604,
-      "sha256": "9308a5df253dc3bced4e09c8ebdb6aad3de7d51481b91bb17a1e2d74969626c6"
+      "sha256": "66246d731a96c455a9422a3e533c93b70b7ecb387215d58630e81da006297c0f"
     },
     {
       "id": "questions",
@@ -90,7 +90,7 @@
       "path": "04-Laws/current.json",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/current.json",
       "bytes": 3708,
-      "sha256": "003221efe7376f44aae2cd6bfeecd8468e0da00daeedadd0bec414e58c1179c9"
+      "sha256": "dc07e64ac9b79540e8dc9ae0b30e4ce01dbcf6522455dca1e141cbbb17b7f5df"
     },
     {
       "id": "changes",
