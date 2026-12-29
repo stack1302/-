@@ -2,12 +2,12 @@
   "schema": 1,
   "week_of": "2026-12-28",
   "week": 2,
-  "law_check": "2026-12-28 기준 · 13건 확인 · 미확인 0건",
+  "law_check": "2026-12-29 기준 · 13건 확인 · 미확인 0건",
   "law_unconfirmed": [],
   "package": {
     "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip",
-    "bytes": 3228137,
-    "sha256": "0f7a81fc10288571269fa5a5735351f91e293dc34b615ed00396f07c1b12cf18"
+    "bytes": 3228405,
+    "sha256": "3a19e4001e51728a601605997883e4055b244e5a67f97f473e4a7bcf34b3a9f9"
   },
   "items": [
     {
@@ -24,8 +24,8 @@
       "title": "이번 주 교재",
       "path": "07-Weekly/weekly.pdf",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/weekly.pdf",
-      "bytes": 755641,
-      "sha256": "8d6efcd950a5b517008a6ae59237ae784588abecbc136b8fdd7e63ef7ff1a5bf",
+      "bytes": 755642,
+      "sha256": "63b64aaa71d711233c7dc6df629780fe205c45c422b8fa353094fd35e6064f91",
       "pages": 27
     },
     {
@@ -41,8 +41,8 @@
       "title": "법령 시행본 확인표",
       "path": "04-Laws/latest.md",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/latest.md",
-      "bytes": 4604,
-      "sha256": "66246d731a96c455a9422a3e533c93b70b7ecb387215d58630e81da006297c0f"
+      "bytes": 4681,
+      "sha256": "1d66bbfdbff4db47dd50d5f910643124396efa5b4ecabd1f81ddb26d3da8dc70"
     },
     {
       "id": "questions",
@@ -90,15 +90,15 @@
       "path": "04-Laws/current.json",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/current.json",
       "bytes": 3708,
-      "sha256": "dc07e64ac9b79540e8dc9ae0b30e4ce01dbcf6522455dca1e141cbbb17b7f5df"
+      "sha256": "56f22c339c361e14bd9012e964610f2cec6242a22d97470306ac35a7b0ba6301"
     },
     {
       "id": "changes",
       "title": "법령 변경 이력",
       "path": "04-Laws/changes.json",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/changes.json",
-      "bytes": 3,
-      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      "bytes": 378,
+      "sha256": "f5fdeca1f89645a4892e14854ae5297dfd84bf44a9280c4d34f10a55c1f74b0d"
     },
     {
       "id": "schedule",
