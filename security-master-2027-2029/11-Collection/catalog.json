@@ -2,7 +2,7 @@
   "schema": 1,
   "week_of": "2026-12-28",
   "week": 2,
-  "law_check": "2026-12-31 기준 · 0건 확인 · 미확인 13건",
+  "law_check": "2027-01-01 기준 · 0건 확인 · 미확인 13건",
   "law_unconfirmed": [
     "개인정보 보호법",
     "개인정보 보호법 시행령",
@@ -20,8 +20,8 @@
   ],
   "package": {
     "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip",
-    "bytes": 3228475,
-    "sha256": "8cf7c0cfce82fc07f882bb4de835eba629e0d862d085fd0d7ca5dfa44ef24f5d"
+    "bytes": 3228476,
+    "sha256": "3bd4895d5d77067e9f10f3ef4da20c5a9ead0ab8204c9829a0b2e18ad7814f49"
   },
   "items": [
     {
@@ -56,7 +56,7 @@
       "path": "04-Laws/latest.md",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/latest.md",
       "bytes": 4902,
-      "sha256": "7a365272aea461c97a2dc4180c9d7865c1def8d6b12a1d222bbc97d28b0315a5"
+      "sha256": "f8580da161b1331b1df8c37760dcaad4ea75863f09fd564803319013efac423b"
     },
     {
       "id": "questions",
