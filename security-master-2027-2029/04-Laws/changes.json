@@ -14,5 +14,21 @@
       "published": "2026-12-29",
       "revision": "일부개정"
     }
+  },
+  {
+    "seen": "2027-01-02",
+    "name": "정보보호산업의 진흥에 관한 법률 시행령",
+    "before": {
+      "effective": "2025-10-01",
+      "number": "35801",
+      "published": "2025-10-01",
+      "revision": "타법개정"
+    },
+    "after": {
+      "effective": "2027-01-01",
+      "number": "36783",
+      "published": "2026-10-27",
+      "revision": "일부개정"
+    }
   }
 ]

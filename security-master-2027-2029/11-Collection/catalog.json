@@ -2,26 +2,12 @@
   "schema": 1,
   "week_of": "2026-12-28",
   "week": 2,
-  "law_check": "2027-01-02 기준 · 0건 확인 · 미확인 13건",
-  "law_unconfirmed": [
-    "개인정보 보호법",
-    "개인정보 보호법 시행령",
-    "개인정보의 안전성 확보조치 기준",
-    "정보통신망 이용촉진 및 정보보호 등에 관한 법률",
-    "정보통신망 이용촉진 및 정보보호 등에 관한 법률 시행령",
-    "정보통신기반 보호법",
-    "정보통신기반 보호법 시행령",
-    "정보보호산업의 진흥에 관한 법률",
-    "정보보호산업의 진흥에 관한 법률 시행령",
-    "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률",
-    "클라우드컴퓨팅 발전 및 이용자 보호에 관한 법률 시행령",
-    "전자서명법",
-    "전자서명법 시행령"
-  ],
+  "law_check": "2027-01-02 기준 · 13건 확인 · 미확인 0건",
+  "law_unconfirmed": [],
   "package": {
     "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/11-Collection/materials.zip",
-    "bytes": 3228477,
-    "sha256": "bcef898930608dcf6a57cbc4f96e13d478e130a96774aec09986b75e59cd1470"
+    "bytes": 3228576,
+    "sha256": "bd0476b19e29f704ca288c4f9c15f6d29bc07be587948f7e46e7fd0d5cdc6328"
   },
   "items": [
     {
@@ -38,8 +24,8 @@
       "title": "이번 주 교재",
       "path": "07-Weekly/weekly.pdf",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/07-Weekly/weekly.pdf",
-      "bytes": 755768,
-      "sha256": "0a622d75e37c1a72f34c83e84cc10ea31f07ba57f2cbf09760944766bd81a255",
+      "bytes": 755621,
+      "sha256": "da871ecdcef2a7a4ba7ff3ef6c8588eb2371078656f60d733d6ae8a1d8ccb518",
       "pages": 27
     },
     {
@@ -55,8 +41,8 @@
       "title": "법령 시행본 확인표",
       "path": "04-Laws/latest.md",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/latest.md",
-      "bytes": 4902,
-      "sha256": "8fd4e03ed8e8a58cd7c01d4300057e4362f280235b1dfbca11eadf18b3bda80f"
+      "bytes": 4848,
+      "sha256": "42356b391f9e13c46279abbc87b895a8508f8daf1043fc5860470688f3ffc1c9"
     },
     {
       "id": "questions",
@@ -104,15 +90,15 @@
       "path": "04-Laws/current.json",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/current.json",
       "bytes": 3708,
-      "sha256": "7b4379d92f208506807b2d2208a14584e860623351d452db9d05b2239b87a0e3"
+      "sha256": "2b72c4cf17b7a06793ee3fb55100ad3432e0461e93d1f8f940bb2831251f93de"
     },
     {
       "id": "changes",
       "title": "법령 변경 이력",
       "path": "04-Laws/changes.json",
       "url": "https://raw.githubusercontent.com/stack1302/-/main/security-master-2027-2029/04-Laws/changes.json",
-      "bytes": 378,
-      "sha256": "f5fdeca1f89645a4892e14854ae5297dfd84bf44a9280c4d34f10a55c1f74b0d"
+      "bytes": 776,
+      "sha256": "55f15de053c834b1eeb996ac3a588f3f11a08360c61834dec3e3c7bf7075b4b2"
     },
     {
       "id": "schedule",
